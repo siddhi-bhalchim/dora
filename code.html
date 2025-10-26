@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doraemon's World</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #87ceeb, #ffffff, #add8e6);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        h1 {
+            font-size: 3.5em;
+            margin-top: 5%;
+            animation: bounce 2s infinite, colorShift 4s infinite;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+        @keyframes colorShift {
+            0% { color: #1e90ff; }
+            25% { color: #00bfff; }
+            50% { color: #87ceeb; }
+            75% { color: #4682b4; }
+            100% { color: #1e90ff; }
+        }
+        .doraemon {
+            width: 300px;
+            height: 350px;
+            margin: 20px auto;
+            position: relative;
+            animation: wiggle 3s ease-in-out infinite;
+            filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.3));
+        }
+        .doraemon svg {
+            width: 100%;
+            height: 100%;
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+        .pocket {
+            position: absolute;
+            bottom: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 70px;
+            background: #ff4500;
+            border-radius: 10px;
+            display: none;
+            animation: openPocket 0.5s ease-out;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+        }
+        @keyframes openPocket {
+            from { transform: translateX(-50%) scaleY(0); }
+            to { transform: translateX(-50%) scaleY(1); }
+        }
+        .gadget {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: float 2s ease-in-out infinite;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .gadget:nth-child(1) { left: 20%; top: 30%; animation-delay: 0s; }
+        .gadget:nth-child(2) { left: 70%; top: 40%; animation-delay: 1s; background: #ff69b4; }
+        .gadget:nth-child(3) { left: 50%; top: 60%; animation-delay: 2s; background: #32cd32; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            background: linear-gradient(45deg, #1e90ff, #00bfff);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.1);
+        }
+        .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .cloud {
+            position: absolute;
+            width: 120px;
+            height: 70px;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.8;
+            animation: drift 12s linear infinite;
+            filter: blur(1px);
+        }
+        .cloud:nth-child(1) { left: 10%; top: 10%; animation-delay: 0s; }
+        .cloud:nth-child(2) { left: 60%; top: 20%; animation-delay: 6s; }
+        @keyframes drift {
+            from { transform: translateX(-120px); }
+            to { transform: translateX(100vw); }
+        }
+    </style>
+</head>
+<body>
+    <div class="clouds">
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+    </div>
+    <h1>🐱 Doraemon's Adventures! 🚀</h1>
+    <p>Explore the world of gadgets and fun with everyone's favorite robot cat!</p>
+    <div class="doraemon">
+        <svg viewBox="0 0 300 350">
+            <!-- Shadow -->
+            <ellipse cx="150" cy="340" rx="80" ry="12" fill="rgba(0,0,0,0.3)"/>
+            <!-- Body -->
+            <ellipse cx="150" cy="200" rx="85" ry="100" fill="url(#bodyGradient)"/>
+            <!-- Head -->
+            <circle cx="150" cy="90" r="70" fill="url(#headGradient)"/>
+            <!-- Face (White area) -->
+            <ellipse cx="150" cy="95" rx="50" ry="55" fill="#ffffff"/>
+            <!-- Eyes -->
+            <ellipse cx="130" cy="80" rx="15" ry="18" fill="#ffffff"/>
+            <ellipse cx="170" cy="80" rx="15" ry="18" fill="#ffffff"/>
+            <ellipse cx="130" cy="80" rx="10" ry="12" fill="#000000"/>
+            <ellipse cx="170" cy="80" rx="10" ry="12" fill="#000000"/>
+            <circle cx="133" cy="77" r="4" fill="#ffffff"/>
+            <circle cx="173" cy="77" r="4" fill="#ffffff"/>
+            <!-- Nose -->
+            <circle cx="150" cy="95" r="7" fill="#ff0000"/>
+            <!-- Mouth -->
+            <path d="M 135 110 Q 150 125 165 110" stroke="#000000" stroke-width="3" fill="none"/>
+            <!-- Whiskers -->
+            <line x1="85" y1="90" x2="110" y2="90" stroke="#000000" stroke-width="3"/>
+            <line x1="190" y1="90" x2="215" y2="90" stroke="#000000" stroke-width="3"/>
+            <line x1="85" y1="95" x2="110" y2="95" stroke="#000000" stroke-width="3"/>
+            <line x1="190" y1="95" x2="215" y2="95" stroke="#000000" stroke-width="3"/>
+            <line x1="85" y1="100" x2="110" y2="100" stroke="#000000" stroke-width="3"/>
+            <line x1="190" y1="100" x2="215" y2="100" stroke="#000000" stroke-width="3"/>
+            <!-- Collar -->
+            <rect x="115" y="130" width="70" height="12" fill="#ff0000" rx="6"/>
+            <!-- Bell -->
+            <circle cx="150" cy="135" r="10" fill="#ffd700"/>
+            <rect x="147" y="135" width="6" height="8" fill="#b8860b"/>
+            <!-- Pocket -->
+            <rect x="125" y="160" width="50" height="35" fill="#ffd700" rx="8"/>
+            <!-- Arms -->
+            <ellipse cx="85" cy="180" rx="18" ry="50" fill="url(#bodyGradient)"/>
+            <ellipse cx="215" cy="180" rx="18" ry="50" fill="url(#bodyGradient)"/>
+            <!-- Hands -->
+            <circle cx="85" cy="230" r="15" fill="#ffffff"/>
+            <circle cx="215" cy="230" r="15" fill="#ffffff"/>
+            <!-- Legs -->
+            <ellipse cx="130" cy="280" rx="25" ry="35" fill="url(#bodyGradient)"/>
+            <ellipse cx="170" cy="280" rx="25" ry="35" fill="url(#bodyGradient)"/>
+            <!-- Feet -->
+            <ellipse cx="130" cy="315" rx="30" ry="18" fill="#ffffff"/>
+            <ellipse cx="170" cy="315" rx="30" ry="18" fill="#ffffff"/>
+            <!-- Gradients -->
+            <defs>
+                <radialGradient id="bodyGradient" cx="50%" cy="30%" r="60%">
+                    <stop offset="0%" style="stop-color:#87ceeb;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#4682b4;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#1e90ff;stop-opacity:1" />
+                </radialGradient>
+                <radialGradient id="headGradient" cx="50%" cy="30%" r="60%">
+                    <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#87ceeb;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#1e90ff;stop-opacity:1" />
+                </radialGradient>
+            </defs>
+        </svg>
+        <div class="pocket" id="pocket">
+            <p style="color: white; font-size: 0.9em; margin: 5px;">Gadgets!</p>
+        </div>
+    </div>
+    <button onclick="openPocket()">Open Doraemon's Pocket! 🎒</button>
+
+    <div class="gadget"></div>
+    <div class="gadget"></div>
+    <div class="gadget"></div>
+
+    <script>
+        function openPocket() {
+            const pocket = document.getElementById('pocket');
+            pocket.style.display = pocket.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
